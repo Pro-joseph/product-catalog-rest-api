@@ -13,23 +13,41 @@ spec:
       script: |
         #!/bin/sh
         set -eu
-        rm -rf .pytest_cache .coverage
+        rm -rf .noseids .coverage
         find . -type d -name __pycache__ -prune -exec rm -rf {} +
 ---
 apiVersion: tekton.dev/v1
 kind: Task
 metadata:
-  name: pytest
+  name: flake8
 spec:
-  description: Install project dependencies and run the Python unit tests.
+  description: Lint the Python application with flake8.
   workspaces:
     - name: source
   steps:
-    - name: run-unit-tests
+    - name: lint
       image: python:3.12-slim
       workingDir: $(workspaces.source.path)
       script: |
         #!/bin/sh
         set -eu
         python -m pip install --no-cache-dir -r requirements.txt
-        python -m pytest -q
+        python -m flake8 service tests
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: nose
+spec:
+  description: Run the Python unit tests with nose2, the maintained nose successor.
+  workspaces:
+    - name: source
+  steps:
+    - name: run-nose-tests
+      image: python:3.12-slim
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/bin/sh
+        set -eu
+        python -m pip install --no-cache-dir -r requirements.txt
+        python -m nose2 -v

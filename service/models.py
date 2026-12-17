@@ -1,7 +1,5 @@
 from decimal import Decimal
 
-from sqlalchemy import inspect
-
 from service import db
 
 

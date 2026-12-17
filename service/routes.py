@@ -1,6 +1,6 @@
 from flask import abort, jsonify, request
 
-from service import app, db
+from service import app
 from service.models import DataValidationError, Product
 
 
@@ -102,4 +102,3 @@ def list_products_by_category(category):
 def list_products_by_availability(available):
     products = Product.find_by_availability(available)
     return jsonify([product.serialize() for product in products]), 200
-
