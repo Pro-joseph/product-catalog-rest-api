@@ -1,0 +1,35 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: cleanup
+spec:
+  description: Remove test and Python cache files from the shared source workspace.
+  workspaces:
+    - name: source
+  steps:
+    - name: clean
+      image: python:3.12-slim
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/bin/sh
+        set -eu
+        rm -rf .pytest_cache .coverage
+        find . -type d -name __pycache__ -prune -exec rm -rf {} +
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: pytest
+spec:
+  description: Install project dependencies and run the Python unit tests.
+  workspaces:
+    - name: source
+  steps:
+    - name: run-unit-tests
+      image: python:3.12-slim
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/bin/sh
+        set -eu
+        python -m pip install --no-cache-dir -r requirements.txt
+        python -m pytest -q
