@@ -1,0 +1,12 @@
+MOCK EXAMPLE ONLY - NOT CAPTURED FROM OPENSHIFT
+The current project's run.py listens on port 8080; these lines illustrate the requested port 8000.
+
+[example] INFO  Application initialization started
+[example] INFO  Loading Product Catalog REST API configuration
+[example] INFO  Database connection initialized
+[example] INFO  SERVICERUNNING
+[example] INFO  Health check endpoint ready at /
+[example] INFO  Application listening on 0.0.0.0:8000
+[example] INFO  Startup complete
+
+END OF MOCK EXAMPLE - NOT VALID AS DEPLOYMENT LOG EVIDENCE
